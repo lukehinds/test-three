@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <h1 class="app__title">Todos</h1>
+
+    <form id="new-todo-form" class="new-todo" novalidate>
+      <label for="new-todo-input" class="visually-hidden">New todo</label>
+      <input
+        id="new-todo-input"
+        class="new-todo__input"
+        name="title"
+        type="text"
+        maxlength="200"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        autofocus
+        aria-describedby="new-todo-hint"
+      >
+      <button type="submit" class="btn btn--primary" aria-label="Add todo">Add</button>
+      <p id="new-todo-hint" class="visually-hidden">Press Enter to add. Up to 200 characters.</p>
+    </form>
+
+    <div id="error" class="error" role="alert" hidden>
+      <span id="error-text"></span>
+      <button type="button" id="error-dismiss" class="btn btn--icon" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <section class="todos" aria-labelledby="list-heading">
+      <h2 id="list-heading" class="visually-hidden">Todo list</h2>
+      <p id="status" class="status" aria-live="polite">Loading…</p>
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <footer id="footer" class="footer" hidden>
+      <span id="count" class="footer__count" aria-live="polite"></span>
+      <nav class="filters" aria-label="Filter todos">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+      </nav>
+      <button type="button" id="clear-completed" class="btn btn--link" aria-label="Clear completed todos">Clear completed</button>
+    </footer>
+  </main>
+</body>
+</html>
